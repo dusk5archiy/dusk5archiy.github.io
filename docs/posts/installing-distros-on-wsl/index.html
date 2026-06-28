@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installing Distros On Wsl — Setup Handbook</title>
+  <meta name="description" content="Made by Dusk Sarchiy">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <nav>
+    <a class="site-title" href="/">Setup Handbook</a>
+  </nav>
+
+  <main>
+    <p><em>Installing distros on WSL</em></p><h2>Target</h2><ul><li>MSYS2 on Windows 11</li></ul><h2>Prerequisites</h2><p>Before starting, ensure you have:</p><ul><li>WSL2</li></ul><h2>How to</h2><h3>Installing an online distro</h3><p>First, view the list of available distributions and note the name of your preferred distro from the <code>NAME</code> column:</p><pre><code data-lang="bash"><span style="color: #4b69c6">wsl</span> --list --online</code></pre><p>To install the distribution, run:</p><pre><code data-lang="bash"><span style="color: #4b69c6">wsl</span> --install -d <span style="color: #198810">"</span><span style="color: #198810">&lt;distro_name></span><span style="color: #198810">"</span></code></pre><p>Required Arguments:</p><ul><li><code>-d "&lt;distro_name>"</code>: Replace <code>"&lt;distro_name>"</code> with the exact name found in the <code>NAME</code> column.</li></ul><p>Optional Arguments:</p><ul><li><p><code>--location "&lt;destination>"</code>: Specifies the directory (using MSYS2-style paths) where the distro should be stored.<br>Example: <code>/c/Users/yourname/my-wsl-distros</code></p></li><li><p><code>--name "&lt;custom_alias>"</code>: Assigns a custom alias to your installed distro.<br>Example: Replace <code>"&lt;custom_alias>"</code> with any name you prefer, like <code>my-ubuntu</code>.</p></li></ul>
+
+  </main>
+
+  <footer>
+    <p>Made by Dusk Sarchiy</p>
+  </footer>
+</body>
+</html>
