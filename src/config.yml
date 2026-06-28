@@ -1,0 +1,26 @@
+title: Setup Handbook
+description: Made by Dusk Sarchiy
+baseurl: ""
+url: ""
+
+collections_dir: .
+collections:
+  pages:
+    output: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile.actions
+  - scripts/
+  - src/
+  - node_modules/
+  - vendor/
+
+destination: docs
+
+sass:
+  silence_deprecations:
+    - import

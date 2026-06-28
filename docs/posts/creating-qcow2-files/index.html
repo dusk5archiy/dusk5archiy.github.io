@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creating Qcow2 Files — Setup Handbook</title>
+  <meta name="description" content="Made by Dusk Sarchiy">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <nav>
+    <a class="site-title" href="/">Setup Handbook</a>
+  </nav>
+
+  <main>
+    <p><em>Creating QCOW2 Files</em></p><h2>Creating QCOW2 Files</h2><p>To create a QCOW2 file, run:</p><pre><code data-lang="bash"><span style="color: #4b69c6">qemu-img</span> create -f qcow2 /path/to/your.qcow2 20G</code></pre><p>This creates a 20GB virtual disk image. Replace <code>/path/to/your.qcow2</code> with your desired filename and <code>20G</code> with the size you need.</p><p><strong>Note: Dynamic Allocation</strong></p><p>QCOW2 files are created with dynamic allocation by default. This means the file only grows as data is written to it, rather than pre-allocating the full size upfront. For example, a 20GB disk might initially occupy only a few MB on your system.</p><p>To fully pre-allocate the disk, add the <code>-o preallocation=full</code> flag:</p><pre><code data-lang="bash"><span style="color: #4b69c6">qemu-img</span> create -f qcow2 -o preallocation=full /path/to/your.qcow2 20G</code></pre>
+
+  </main>
+
+  <footer>
+    <p>Made by Dusk Sarchiy</p>
+  </footer>
+</body>
+</html>

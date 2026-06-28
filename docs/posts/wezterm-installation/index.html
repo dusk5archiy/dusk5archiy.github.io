@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wezterm Installation — Setup Handbook</title>
+  <meta name="description" content="Made by Dusk Sarchiy">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <nav>
+    <a class="site-title" href="/">Setup Handbook</a>
+  </nav>
+
+  <main>
+    <p><em>Wezterm Installation</em></p><h2>Targets</h2><ul><li>Ubuntu Desktop 26.04</li></ul><h2>Installation Steps</h2><ol><li><p>Add Wezterm APT repo:</p><pre><code data-lang="bash">  <span style="color: #4b69c6">curl</span> -fsSL https://apt.fury.io/wez/gpg.key <span style="color: #d73948">|</span> <span style="color: #4b69c6">sudo</span> gpg --yes --dearmor -o /usr/share/keyrings/wezterm-fury.gpg
+  <span style="color: #4b69c6">echo</span> <span style="color: #198810">'</span><span style="color: #198810">deb [signed-by=/usr/share/keyrings/wezterm-fury.gpg] https://apt.fury.io/wez/ * *</span><span style="color: #198810">'</span> <span style="color: #d73948">|</span> <span style="color: #4b69c6">sudo</span> tee /etc/apt/sources.list.d/wezterm.list
+  <span style="color: #4b69c6">sudo</span> chmod 644 /usr/share/keyrings/wezterm-fury.gpg
+  <span style="color: #4b69c6">sudo</span> apt update</code></pre></li><li><p>Install Wezterm:</p><pre><code data-lang="bash"><span style="color: #4b69c6">sudo</span> apt install wezterm</code></pre><p>If prompted to continue, type <code>Y</code> and press Enter.</p></li></ol>
+
+  </main>
+
+  <footer>
+    <p>Made by Dusk Sarchiy</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installing Ubuntu Using Qemu — Setup Handbook</title>
+  <meta name="description" content="Made by Dusk Sarchiy">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <nav>
+    <a class="site-title" href="/">Setup Handbook</a>
+  </nav>
+
+  <main>
+    <p><em>Installing Ubuntu using QEMU</em></p><h2>Prerequisites</h2><p>Before starting, ensure you have:</p><ul><li>An Ubuntu machine. In this tutorial, Ubuntu 26.04 is targeted.</li><li>QEMU installed. Tutorial: <a href="/posts/qemu-installation">How to install QEMU</a>.</li><li>An Ubuntu ISO file. To get one, please visit <a href="https://releases.ubuntu.com/">https://releases.ubuntu.com/</a></li></ul><h2>Installing Ubuntu using QEMU</h2><h3>Creating media to store Ubuntu</h3><p>Select one of these media to install:</p><ul><li>QCOW2 files. Tutorial: <a href="/posts/creating-qcow2-files">How to create QCOW2 files</a>.<br>Assume that <code>/path/to/your.qcow2</code> is your disk image filename.</li><li>A storage device, of which name is <code>/dev/sd</code> followed by a lowercase character, but we assume that <code>/your/device</code> is the name your target device.</li></ul><h3>Booting ISO</h3><pre><code data-lang="bash"><span style="color: #4b69c6">sudo</span> qemu-system-x86_64 \
+  -accel kvm \
+  -cpu host \
+  -m 6G \
+  -smp 6 \
+  -cdrom <span style="color: #198810">"</span><span style="color: #198810">/path/to/your/ubuntu-XX.XX-desktop-amd64.iso</span><span style="color: #198810">"</span> \
+  -drive file=...,format=... \
+  -boot d \
+  -usb -device usb-mouse -device usb-kbd</code></pre><ul><li><p>Replace <code>"-drive file=...,format=..."</code> with:</p><ul><li><code>-drive file="/path/to/your.qcow2",format=qcow2</code> for QCOW2 files.</li><li><code>-drive file=/your/device,format=raw</code> for storage devices.</li></ul></li><li><p><code>/path/to/your/ubuntu-XX.XX-desktop-amd64.iso</code>: Replaced with the actual path to your ISO.</p></li><li><p><code>-m 6G</code>: Allocates 6GB of RAM to the virtual machine. Adjust this value based on your system’s available memory.</p></li><li><p><code>-smp 6</code>: Allocates 6 CPU cores to the virtual machine. Adjust this number based on your system’s available cores.</p></li></ul>
+
+  </main>
+
+  <footer>
+    <p>Made by Dusk Sarchiy</p>
+  </footer>
+</body>
+</html>
